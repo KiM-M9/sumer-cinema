@@ -28,34 +28,37 @@
         <p>Watch the latest Arabic and international releases in digital 2D &amp; 3D projection at BDC Mall, Al-Hillah, Babylon.</p>
         <a href="about.html" class="btn">Explore Our Halls</a>
       </div>
-      <img src="images/hero-cinema.jpg" alt="Inside Sumer Cinema auditorium with red seats and projection screen">
+      <img src="images/hero-cinema.jpg" alt="Inside Sumer Cinema auditorium with red seats and projection screen" class="zoomable-img">
     </section>
 
     <section>
       <h2 class="section-title">Now Showing</h2>
       <div class="movie-row">
         <article class="movie-card">
-          <img src="images/poster-1.jpg" alt="Midnight Detective action thriller movie poster">
+          <img src="images/poster-1.jpg" alt="Midnight Detective action thriller movie poster" class="zoomable-img">
           <div class="movie-info">
             <h3>Midnight Detective</h3>
             <p class="movie-meta">Action • Thriller • 2D</p>
             <span class="movie-time">6:30 PM &amp; 9:15 PM</span>
+            <button type="button" class="btn book-btn" data-movie="Midnight Detective" data-times="6:30 PM &amp; 9:15 PM">Book Now</button>
           </div>
         </article>
         <article class="movie-card">
-          <img src="images/poster-2.jpg" alt="Beyond the Horizon sci-fi movie poster">
+          <img src="images/poster-2.jpg" alt="Beyond the Horizon sci-fi movie poster" class="zoomable-img">
           <div class="movie-info">
             <h3>Beyond the Horizon</h3>
             <p class="movie-meta">Sci-Fi • Adventure • 3D</p>
             <span class="movie-time">5:00 PM &amp; 8:30 PM</span>
+            <button type="button" class="btn book-btn" data-movie="Beyond the Horizon" data-times="5:00 PM &amp; 8:30 PM">Book Now</button>
           </div>
         </article>
         <article class="movie-card">
-          <img src="images/poster-3.jpg" alt="Gates of Babylon historical drama movie poster">
+          <img src="images/poster-3.jpg" alt="Gates of Babylon historical drama movie poster" class="zoomable-img">
           <div class="movie-info">
             <h3>Gates of Babylon</h3>
             <p class="movie-meta">History • Drama • 2D</p>
             <span class="movie-time">4:15 PM &amp; 7:45 PM</span>
+            <button type="button" class="btn book-btn" data-movie="Gates of Babylon" data-times="4:15 PM &amp; 7:45 PM">Book Now</button>
           </div>
         </article>
       </div>
@@ -79,6 +82,36 @@
       </div>
     </section>
   </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Enlarged image preview">
+    <div class="modal-dialog modal-image-box">
+      <button id="closeImageModal" class="modal-close" type="button" aria-label="Close image preview">&times;</button>
+      <img id="modalImage" src="" alt="Enlarged movie poster" class="modal-img">
+      <p id="modalCaption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal" role="dialog" aria-modal="true" aria-label="Book movie ticket">
+    <div class="modal-dialog modal-booking-box">
+      <button id="closeBookingModal" class="modal-close" type="button" aria-label="Close booking form">&times;</button>
+      <h2 class="modal-title">Book Tickets</h2>
+      <p id="bookingMovieInfo" class="modal-subtitle"></p>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" name="customerName" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="ticketCount">Number of Tickets</label>
+          <input type="number" id="ticketCount" name="ticketCount" min="1" max="10" value="1" required>
+        </div>
+        <button type="submit" class="btn">Confirm Booking</button>
+        <p id="bookingStatus" class="form-status"></p>
+      </form>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
